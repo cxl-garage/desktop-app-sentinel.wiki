@@ -1,1 +1,1 @@
-TBD
+Sentinel Desktop is an offline Electron desktop app to run Conservation X Labs' images in a user's local computer.
