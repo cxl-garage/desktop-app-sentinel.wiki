@@ -54,6 +54,8 @@ Instead, we run prisma CLI commands at runtime to either create or migrate the d
 
 Run `yarn package` to bundle the app. This also handles code signing. Notarization will be skipped unless this is being packaged in CI. This is because of how long the notarization process can take. To run notarization manually while packaging, run `CI=true yarn package`.
 
+The bundled apps (for Mac Intel, Mac Apple Silicone, and Windows) can be found in `release/build`. As of Mac OS 10.15 all apps must be notarized in order to be distributed.
+
 Packaging is handled by [electron-builder](https://www.electron.build/) library. The bundling configuration can be found in `package.json` within the `"build"` object.
 
 ## Bundling prisma
