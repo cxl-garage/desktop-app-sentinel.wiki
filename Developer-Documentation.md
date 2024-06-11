@@ -6,9 +6,10 @@ Sentinel Desktop is an offline Electron desktop app to run Conservation X Labs' 
 - [Local set up](#local-set-up)
 - [Working with Prisma](#working-with-prisma)
   - [Data migrations](#data-migrations)
+  - [Running Prisma commands within the desktop app](#running-prisma-commands-within-the-desktop-app)
 - [Packaging the app](#packaging-the-app)
   - [Bundling prisma](#bundling-prisma)
-  - [Running Prisma commands within the desktop app](#running-prisma-commands-within-the-desktop-app)
+    - [Upgrading Prisma binaries](#upgrading-prisma-binaries)
 - [Code signing and notarization](#code-signing-and-notarization)
 
 # Stack
@@ -49,11 +50,41 @@ Instead, we run prisma CLI commands at runtime to either create or migrate the d
 
 # Packaging the app
 
-TBD
+Run `yarn package` to bundle the app. This also handles code signing and notarization.
+
+Packaging is handled by [electron-builder](https://www.electron.build/) library. The bundling configuration can be found in `package.json` within the `"build"` object.
 
 ## Bundling prisma
 
-TBD
+Prisma adds some difficulty to the bundling process because Prisma migrations need to occur at runtime. This means that the Prisma binaries need to be included in the app bundle. The main challenge here is ensuring that the appropriate OS-specific binary is included for its corresponding build (e.g. the Windows Prisma binaries needs to be included for the Windows build of Sentinel Desktop).
+
+To do this there are 3 changes that are made:
+
+1. Any Prisma files are excluded from the internal app bundle (this happens in package.json's `"build.files"`)
+2. All Prisma files are added to the app bundle's external resources (this happens in package.json's `"build.extraResources`")
+3. The appropriate Prisma binaries are copied from the `bin/` directory (at the root of the repo) to the appropriate directory in `node_modules`
+
+### Upgrading Prisma binaries
+
+Prisma binary versions should be kept in sync with the library version in `package.json`.
+
+Prisma binaries in the `bin/` directory should be named with their corresponding version. At the time of writing, the binaries are version 5.2.0, which is consistent with the library version in `package.json`
+
+If you need to upgrade binaries, you will need to find and download the newest Prisma binaries manually and commit them to the repo.
+
+1. Find the commit hashes in the [prisma-engines](https://github.com/prisma/prisma-engines/tags) repository and choose the release you want. For each platform you will need to download the query engine and the schema engine.
+
+2. Download them from: https://binaries.prisma.sh/all_commits/[commit_hash]/[platform]/[engine-name].gz
+
+  The platform name can be `windows`, `darwin` (for Intel chip), or `darwin-arm64` (for Apple Silicone chip)
+
+  The engine names are `libquery_engine.dylib.node` (for mac/darwin), `query_engine.dll.node` (for windows), or `schema-engine` (for either).
+
+3. Once downloaded, copy and commit these to the `bin/` directory. Please follow the naming schema of the binaries already in there. Remember to update the version number.
+
+4. Remove the previous binaries.
+
+5. Run `yarn package` to generate the Windows and Mac installers.
 
 # Code signing and notarization
 
