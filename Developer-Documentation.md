@@ -52,7 +52,7 @@ Instead, we run prisma CLI commands at runtime to either create or migrate the d
 
 # Packaging the app
 
-Run `yarn package` to bundle the app. This also handles code signing and notarization.
+Run `yarn package` to bundle the app. This also handles code signing. Notarization will be skipped unless this is being packaged in CI. This is because of how long the notarization process can take. To run notarization manually while packaging, run `CI=true yarn package`.
 
 Packaging is handled by [electron-builder](https://www.electron.build/) library. The bundling configuration can be found in `package.json` within the `"build"` object.
 
