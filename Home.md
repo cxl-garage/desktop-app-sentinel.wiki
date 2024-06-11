@@ -4,5 +4,5 @@ Sentinel Desktop is an open source application that allows users to execute Cons
 
 This wiki consists of two main sections:
 
-1. Developer docs
+1. Developer documentation
 2. User manual
