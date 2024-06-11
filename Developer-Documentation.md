@@ -17,6 +17,8 @@ Sentinel Desktop is an offline Electron desktop app to run Conservation X Labs' 
 - [Electron](https://www.electronjs.org/): JS framework to build cross-platform desktop app
 - [TypeScript](https://www.typescriptlang.org/)
 - [React](https://react.dev/)
+- [Electron React Boilerplate](https://electron-react-boilerplate.js.org/): Electron boilerplate used to start a repo with Electron + React + Webpack + Electron-builder.
+- [electron-builder](https://www.electron.build/index.html): Used to package and distribute Electron apps with "auto update."
 - [Ant Design](https://ant.design/): UI Library
 - [TailwindCSS](https://tailwindcss.com/): CSS Primitives
 - [Prisma](https://www.prisma.io/): Database ORM to interact with a local SQLite database
