@@ -44,6 +44,8 @@ Usually, other than `yarn make-db` (which you should have run as part of local s
 
 ## Data migrations
 
+TBD
+
 ## Running Prisma commands within the desktop app
 
 The main obstacle with Prisma is that we are running it on a local desktop app and not a cloud-hosted web app. This means that instead of one centralized database (like in web apps) which can be migrated when a new version is deployed, each user has their own database stored locally. Theoretically, we would run Prisma's CLI to create or migrate databases when a user installs or upgrades an app, but there are no "after app install" hooks where we can trigger prisma commands.
@@ -92,4 +94,82 @@ If you need to upgrade binaries, you will need to find and download the newest P
 
 ## Code signing and notarization
 
+Code Signing is necessary to distribute apps so that they can be installed by users without warnings. This app supports both Mac and Windows, so you will need to obtain code signing certificates for both. For Mac, you can follow the Apple developer documentation to obtain a code signing certificate. You should obtain the "Developer ID Application" certificate (**not** the "Developer ID Installer" certificate). For Windows, there are several valid [code signing certificate authorities](https://learn.microsoft.com/en-us/windows-hardware/drivers/dashboard/code-signing-cert-manage) you can use.
+
+Assuming code signing and notarization is already fully set up, you will only need to run `yarn package` to code sign, notarize, and produce app bundles for Mac Intel chip, Mac Apple Silicone chip, and Windows.
+
+The instructions that follow are how to configure things if code signing or notarization has **not** been set up yet.
+
+### Code signing configuration for Mac
+
+You will need both a private key (typically either a `.p12` or a `.pem` file) and the certificate file (typically a `.cer` file).
+
+**Create a combined `.p12` file that contains both the private key and certificate**
+
+You should only need to do the following steps once.
+
+1. If your private key is already in a `.p12` file, you will need to export it into a `.pem` file:
+
+```
+openssl pkcs12 -in PATH_TO_P12_FILE -nocerts -out YOUR_PRIVATE_KEY.pem
+```
+
+2. Once you have your private key in a `.pem` file, you will need to combine it with your certificate into a single `.p12` file:
+
+```
+openssl pkcs12 -export -inkey PATH_TO_PEM_FILE -in PATH_TO_CER_FILE -legacy -out YOUR_NEW_COMBINED_CERT.p12
+```
+
+3. Double click the new `.p12` file and enter the password chosen by your organization when the certificate was created. This will import the certificate and private key to your keychain.
+
+**Point your .env to your certificate**
+
+In your `.env` file, you will need the following three variables:
+
+```
+CSC_LINK="path/to/your/certificate.p12"
+CSC_KEY_PASSWORD="your_password"
+CSC_NAME="Certificate name from your keychain"
+```
+
+- `CSC_LINK` is an absolute path to the certificate on your local machine.
+- `CSC_KEY_PASSWORD` is the certificate password your organization chose.
+- You can find `CSC_NAME` in your keychain clicking on the certificate and looking at its Common Name. Exclude the prefix "Developer ID Application" from this string. The name will typically be of the form "Your Organization (1234ABCDEF)".
+
+**Code sign the app**
+
+4. Run `yarn package` to package the app
+
+5. In `release/build/mac` and `release/build/mac-arm64` you should find bundled versions of the app (for Intel and Apple Silicone chips, respectively). The packaging process should have code signed the bundles automatically.
+
+If you ever need to code sign an app manually during development (for example, if you are testing a new certificate), you can use:
+
+```
+codesign --verbose=4 -s "YOUR_CERTIFICATE_COMMON_NAME" --deep --force PATH_TO_SENTINEL_DESKTOP_APP.app
+```
+
+**Verify the app is code signed**
+
+You can check an app's code signed status by running:
+
+```
+codesign --deep --verify --verbose=4 PATH_TO_YOUR_APP.app
+```
+
+A successfully code signed app should say something like `valid on disk` and that it `satisfies its Designated Requirement`
+
+### Code signing configuration for Windows
+
 TBD
+
+### Notarization
+
+Notarization is only needed for Mac apps. This is done during the packaging process, after code signing, by the `.erb/scripts/notarize.js` script. As with code signing, notarization is handled in the packaging step. If you are running packaging manually, you will need to run `CI=true yarn package` to enable notarization. This is because notarization is only configured to run in CI environments by default because it is a time-consuming process.
+
+If this is your first time setting up your environment for notarization, then you will need your Apple ID, your app-specific password (**not** your Apple account password), and your team id (which you can find in your Apple developer account). Then add these variables to your `.env` file:
+
+```
+APPLE_ID="yourname@yourdomain.com"
+APPLE_APP_SPECIFIC_PASSWORD="abcd-efg-hijk-lmnop"
+APPLE_TEAM_ID="12345ABCDEF"
+```
