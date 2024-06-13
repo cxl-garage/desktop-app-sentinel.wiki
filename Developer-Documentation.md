@@ -1,6 +1,7 @@
 Sentinel Desktop is an offline Electron desktop app to run Conservation X Labs' images in a user's local computer. Sentinel Desktop works on Mac (Intel and Apple Silicon chips) and Windows.
 
 #### Table of Contents
+
 - [Stack](#stack)
 - [Architecture](#architecture)
 - [Local set up](#local-set-up)
