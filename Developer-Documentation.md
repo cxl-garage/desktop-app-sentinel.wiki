@@ -107,7 +107,7 @@ The instructions that follow are how to configure things if code signing or nota
 
 You will need both a private key (typically either a `.p12` or a `.pem` file) and the certificate file (typically a `.cer` file).
 
-**Create a combined `.p12` file that contains both the private key and certificate**
+**1. Create a combined `.p12` file that contains both the private key and certificate**
 
 You should only need to do the following steps once.
 
@@ -125,7 +125,7 @@ openssl pkcs12 -export -inkey PATH_TO_PEM_FILE -in PATH_TO_CER_FILE -legacy -out
 
 3. Double click the new `.p12` file and enter the password chosen by your organization when the certificate was created. This will import the certificate and private key to your keychain.
 
-**Point your .env to your certificate**
+**2. Point your .env to your certificate**
 
 In your `.env` file, you will need the following three variables:
 
@@ -139,11 +139,11 @@ CSC_NAME="Certificate name from your keychain"
 - `CSC_KEY_PASSWORD` is the certificate password your organization chose.
 - You can find `CSC_NAME` in your keychain clicking on the certificate and looking at its Common Name. Exclude the prefix "Developer ID Application" from this string. The name will typically be of the form "Your Organization (1234ABCDEF)".
 
-**Code sign the app**
+**3. Code sign the app**
 
-4. Run `yarn package` to package the app
+1. Run `yarn package` to package the app
 
-5. In `release/build/mac` and `release/build/mac-arm64` you should find bundled versions of the app (for Intel and Apple Silicone chips, respectively). The packaging process should have code signed the bundles automatically.
+2. In `release/build/mac` and `release/build/mac-arm64` you should find bundled versions of the app (for Intel and Apple Silicone chips, respectively). The packaging process should have code signed the bundles automatically.
 
 If you ever need to code sign an app manually during development (for example, if you are testing a new certificate), you can use:
 
@@ -151,7 +151,7 @@ If you ever need to code sign an app manually during development (for example, i
 codesign --verbose=4 -s "YOUR_CERTIFICATE_COMMON_NAME" --deep --force PATH_TO_SENTINEL_DESKTOP_APP.app
 ```
 
-**Verify the app is code signed**
+**4. Verify the app is code signed**
 
 You can check an app's code signed status by running:
 
