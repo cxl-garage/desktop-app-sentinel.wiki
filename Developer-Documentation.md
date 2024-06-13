@@ -11,6 +11,9 @@ Sentinel Desktop is an offline Electron desktop app to run Conservation X Labs' 
   - [Bundling prisma](#bundling-prisma)
     - [Upgrading Prisma binaries](#upgrading-prisma-binaries)
   - [Code signing and notarization](#code-signing-and-notarization)
+    - [Code signing configuration for Mac](#code-signing-configuration-for-mac)
+    - [Code signing configuration for Windows](#code-signing-configuration-for-windows)
+    - [Notarization](#notarization)
 
 # Stack
 
