@@ -10,7 +10,7 @@ Intro blurb. TBD.
 - [Viewing logs](#viewing-logs)
 - [Settings page](#settings-page)
 - [Known Issues](#known-issues)
-  - [Running models on Apple Silicone chips)(#running-models-on-apple-silicone-chips)
+  - [Running models on Apple Silicone chips](#running-models-on-apple-silicone-chips)
 - [Troubleshooting](#troubleshooting)
   - [Why did my model fail?](#why-did-my-model-fail)
   - [I can't view the images from my previous results](#i-cant-view-the-images-from-my-previous-results)
