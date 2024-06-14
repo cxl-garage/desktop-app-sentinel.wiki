@@ -32,6 +32,8 @@ _This section will be written once it's determined where Sentinel Desktop can be
 
 # Running a model
 
+![Screenshot of the "Run Your Model" view, with annotated numbers 1 through 6](https://github.com/cxl-garage/desktop-app-sentinel/blob/main/assets/wiki/run-your-model.png?raw=true)
+
 WIP
 
 # Viewing previous results
