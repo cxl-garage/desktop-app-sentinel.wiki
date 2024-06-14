@@ -1,4 +1,4 @@
-Intro blurb. TBD.
+Sentinel Desktop allows users to execute [Conservation X Lab's](conservationxlabs.com) image processing models entirely offline via their own computers.
 
 #### Table of Contents
 
@@ -17,11 +17,13 @@ Intro blurb. TBD.
 
 # Installation
 
-TBD
+Sentinel Desktop runs on Mac (either Intel or Apple Silicone chips) and Windows computers.
+
+**NOTE:** if you are on a Mac Apple Silicone chip computer, models will execute more slowly and some larger models (such as MegaDetector) may time out. This is because the framework Sentinel uses to execute models ([TensorFlow Serving](https://www.tensorflow.org/tfx/guide/serving)) has not released an Apple Silicon-optimized version yet. 
 
 ## Pre-requisites
 
-TBD
+- Docker Desktop
 
 ## Downloading
 
