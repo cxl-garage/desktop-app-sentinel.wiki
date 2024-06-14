@@ -64,11 +64,14 @@ The bundled apps (for Mac Intel, Mac Apple Silicone, and Windows) can be found i
 
 Packaging is handled by [electron-builder](https://www.electron.build/) library. The bundling configuration can be found in `package.json` within the `"build"` object.
 
-## Bundling prisma
+## Bundling Prisma
+
+> [!NOTE]
+> At the time of writing, Prisma is being bundled successfully with the app when packaging. This section is here just for completeness in case changes ever need to be done to how Prisma is bundled.
 
 Prisma adds some difficulty to the bundling process because Prisma migrations need to occur at runtime. This means that the Prisma binaries need to be included in the app bundle. The main challenge here is ensuring that the appropriate OS-specific binary is included for its corresponding build (e.g. the Windows Prisma binaries needs to be included for the Windows build of Sentinel Desktop).
 
-To do this there are 3 changes that are made:
+To do this there were 3 changes that were made to the build configuration:
 
 1. Any Prisma files are excluded from the internal app bundle (this happens in package.json's `"build.files"`)
 2. All Prisma files are added to the app bundle's external resources (this happens in package.json's `"build.extraResources`")
@@ -98,9 +101,10 @@ If you need to upgrade binaries, you will need to find and download the newest P
 
 ## Code signing and notarization
 
-Code Signing is necessary to distribute apps so that they can be installed by users without warnings. This app supports both Mac and Windows, so you will need to obtain code signing certificates for both. For Mac, you can follow the Apple developer documentation to obtain a code signing certificate. You should obtain the "Developer ID Application" certificate (**not** the "Developer ID Installer" certificate). For Windows, there are several valid [code signing certificate authorities](https://learn.microsoft.com/en-us/windows-hardware/drivers/dashboard/code-signing-cert-manage) you can use.
+> [!NOTE]
+> Assuming code signing and notarization is already fully set up, you will only need to run `yarn package` to code sign, notarize, and produce app bundles for Mac Intel chip, Mac Apple Silicone chip, and Windows.
 
-Assuming code signing and notarization is already fully set up, you will only need to run `yarn package` to code sign, notarize, and produce app bundles for Mac Intel chip, Mac Apple Silicone chip, and Windows.
+Code Signing is necessary to distribute apps so that they can be installed by users without warnings. This app supports both Mac and Windows, so you will need to obtain code signing certificates for both. For Mac, you can follow the Apple developer documentation to obtain a code signing certificate. You should obtain the "Developer ID Application" certificate (**not** the "Developer ID Installer" certificate). For Windows, there are several valid [code signing certificate authorities](https://learn.microsoft.com/en-us/windows-hardware/drivers/dashboard/code-signing-cert-manage) you can use.
 
 The instructions that follow are how to configure things if code signing or notarization has **not** been set up yet.
 
