@@ -24,7 +24,7 @@ Sentinel Desktop runs on Mac (either Intel or Apple Silicone chips) and Windows 
 
 ## Pre-requisites
 
-- [Docker Desktop](https://www.docker.com/products/docker-desktop/): Docker Desktop is needed to run models. The Sentinel Desktop will still run without Docker Desktop, but you will not be able to run models without it.
+- [Docker Desktop](https://www.docker.com/products/docker-desktop/): needed to run models. The Sentinel Desktop will still run without Docker Desktop, but you will not be able to run models without it.
 
 ## Downloading
 
