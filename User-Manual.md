@@ -19,15 +19,16 @@ Sentinel Desktop allows users to execute [Conservation X Lab's](conservationxlab
 
 Sentinel Desktop runs on Mac (either Intel or Apple Silicone chips) and Windows computers.
 
-**NOTE:** if you are on a Mac Apple Silicone chip computer, models will execute more slowly and some larger models (such as MegaDetector) may time out. This is because the framework Sentinel uses to execute models ([TensorFlow Serving](https://www.tensorflow.org/tfx/guide/serving)) has not released an Apple Silicon-optimized version yet. 
+> [!IMPORTANT]
+> If you are on a Mac Apple Silicone chip computer, models will execute more slowly and some larger models (such as MegaDetector) may time out. This is because the framework Sentinel uses to execute models ([TensorFlow Serving](https://www.tensorflow.org/tfx/guide/serving) has not released an Apple Silicon-optimized version yet. 
 
 ## Pre-requisites
 
-- Docker Desktop
+- [Docker Desktop](https://www.docker.com/products/docker-desktop/): Docker Desktop is needed to run models. The Sentinel Desktop will still run without Docker Desktop, but you will not be able to run models without it.
 
 ## Downloading
 
-TBD
+_This section will be written once it's determined where Sentinel Desktop can be downloaded from._
 
 # Running a model
 
