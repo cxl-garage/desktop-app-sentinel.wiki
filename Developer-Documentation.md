@@ -168,7 +168,46 @@ A successfully code signed app should say something like `valid on disk` and tha
 
 ### Code signing configuration for Windows
 
-TBD
+For Windows there are a few options for valid Certificate Authorities. We use [Digicert](https://www.digicert.com/).
+
+> [!WARNING]
+> Code signing for Windows is not yet working successfully. This section will outline what has currently been set up, but it is still a work in progress.
+
+Digicert uses cloud-based signing. This means that Digicert manages your certificate's private key. At the time of signing, your certificate (which should be stored locally) is uploaded the cloud and Digicert fetches the private key and produces a valid electronic signature that can be used to sign the application. This is different from code signing for Mac, where you are expected to have both the certificate and private key bundled together in a `.p12` file.
+
+To use Digicert's cloud-based signing, you will need to use Digicert's [Signing Manager Controller (SMCTL)](https://docs.digicert.com/es/digicert-keylocker/tools/signing-tools/smctl.html). Once this is downloaded and installed, you should have the `smctl` command available.
+
+> [!NOTE]
+> SMCTL is just a unix command and installation is different from other apps. Firstly, if you have issues opening the `.dmg` on a Mac, run `sudo spctl --master-disable` to disable your Mac's Gatekeeper settings just to open the dmg. Then, copy the unix app in the dmg to `/usr/local/bin`. Once you open a new terminal session you should be able to run `smctl`
+
+**Configuring SMCTL**
+
+SMCTL requires setting up environment variables to point to your Digicert certificate and account. You will need to configure the following variables in your `.bash_profile` or `.zshrc` (whichever your OS uses).
+
+```
+export SM_API_KEY="API KEY GENERATED FROM DIGICERT ONE"
+export SM_HOST="https://clientauth.one.digicert.com"
+export SM_CLIENT_CERT_FILE=/path/to/your/locally/saved/cert_file.crt
+export SM_CLIENT_CERT_PASSWORD=""
+export SM_KEYPAIR_NAME=""
+```
+
+Once this is configured, you can run `yarn package` to build the app. Unfortunately, as of right now you will see error messages when building the Windows app that signing failed.
+
+**Debugging Windows Code Signing**
+
+Currently the code signing is configured in two places. First, in `package.json` in the `"build"` section we have:
+
+```
+"win": {
+  "target": [
+    "nsis"
+  ],
+  "sign": "scripts/customWindowsSign.js"
+},
+```
+
+And then in [`scripts/customWindowsSign.js`](https://github.com/cxl-garage/desktop-app-sentinel/blob/main/scripts/customWindowsSign.js) we have the script that calls `smctl` to sign the app.
 
 ### Notarization
 
