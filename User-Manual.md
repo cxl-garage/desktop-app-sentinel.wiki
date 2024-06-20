@@ -1,5 +1,9 @@
 Sentinel Desktop allows users to execute [Conservation X Lab's](conservationxlabs.com) image processing models entirely offline via their own computers.
 
+> [!WARNING]
+> This manual is still being written and is not ready for distribution.
+
+
 #### Table of Contents
 
 - [Installation](#installation)
