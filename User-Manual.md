@@ -29,12 +29,28 @@ Sentinel Desktop runs on Mac (either Intel or Apple Silicone chips) and Windows 
 ## Pre-requisites
 
 - [Docker Desktop](https://www.docker.com/products/docker-desktop/): needed to run models. The Sentinel Desktop will still run without Docker Desktop, but you will not be able to run models without it.
+- [TensorFlow Serving](https://www.tensorflow.org/tfx/guide/serving): this is a Docker image used to run machine learning models. This can be downloaded and installed via the Sentinel Desktop app.
+
+> [!IMPORTANT]
+> If you try starting Sentinel Desktop without running Docker Desktop or without having installed a TensorFlow Docker image, you will be shown a warning that some dependencies are missing.
+
+![Screenshot of the "Missing Dependencies" warning, with annotated numbers 1 through 6](https://github.com/cxl-garage/desktop-app-sentinel/blob/main/assets/wiki/run-your-model.png?raw=true)
+
+This warning tells you which pre-requisites are missing.
+
+To install Docker Desktop, you will need to go to [their website](https://www.docker.com/products/docker-desktop/) to download and install it.
+
+To install TensorFlow Serving, you can do this via the Sentinel Desktop app by clicking the "Install" button and waiting for the installation to complete.
+
+Once Docker Desktop is running and TensorFlow Serving has been installed, the warning will disappear and you will be able to run your models.
 
 ## Downloading
 
 _This section will be written once it's determined where Sentinel Desktop can be downloaded from._
 
 # Running a model
+
+When you first open Sentinel Desktop you will be shown the "Run your model" page.
 
 ![Screenshot of the "Run Your Model" view, with annotated numbers 1 through 6](https://github.com/cxl-garage/desktop-app-sentinel/blob/main/assets/wiki/run-your-model.png?raw=true)
 
