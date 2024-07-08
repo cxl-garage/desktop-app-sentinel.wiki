@@ -34,7 +34,7 @@ Sentinel Desktop runs on Mac (either Intel or Apple Silicone chips) and Windows 
 > [!IMPORTANT]
 > If you try starting Sentinel Desktop without running Docker Desktop or without having installed a TensorFlow Docker image, you will be shown a warning that some dependencies are missing.
 
-![Screenshot of the "Missing Dependencies" warning, with annotated numbers 1 through 6](https://github.com/cxl-garage/desktop-app-sentinel/blob/main/assets/wiki/run-your-model.png?raw=true)
+![Screenshot of the "Missing Dependencies" warning](https://github.com/cxl-garage/desktop-app-sentinel/blob/main/assets/wiki/missing-dependencies.png?raw=true)
 
 This warning tells you which pre-requisites are missing.
 
