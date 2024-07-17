@@ -127,11 +127,31 @@ Clicking on the "Settings" button in the left sidebar opens this page. Here you 
 
 # Known Issues
 
-WIP
+## Apple Silicone chips
 
-## Running models on Apple Silicone chips
+**Models run slowly or time out**
 
-WIP
+Unfortunately, [TensorFlow Serving](https://www.tensorflow.org/tfx/guide/serving) (which Sentinel Desktop relies on to execute machine learning models) has not been optimized for Apple Silicone chips. This is an ongoing problem the TensorFlow community [has been asking](https://github.com/tensorflow/serving/issues/1948) to [have solved for years](https://github.com/tensorflow/serving/issues/1816), but as of today TensorFlow Serving can run on Apple Silicone chips but it is very slow. This means that smaller models will run successfully, but slowly, whereas larger models (such as MegaDetector) may time out and fail to complete.
+
+Running models on Macs with Intel chips or Windows computers will not face this problem. Unfortunately this is a problem that must be resolved by TensorFlow to properly support Apple Silicone chip computers in their Serving image.
+
+## Windows OS
+
+**Windows' folder picker does not display `config.json` when selecting a folder that contains a model**
+
+In the "Run your model" page, you need to select a folder that contains the model you want to run. A model is actually a folder containing a collection of files, so it can be tricky to know which is the correct folder to choose that encapsulates the model. If you select the wrong folder, Sentinel Desktop will not be able to run the model.
+
+The easiest guideline to follow is that any valid model will contain a `config.json` file. So the folder to select is the one containing the `config.json` file. However, in Windows, the file explorer does not display individual files, it only displays folders. Which means in Windows it can be tricky to determine if you are selecting the correct folder if you cannot see the `config.json` file. You may have to do some trial and error. If your model fails to run instantly, then it's likely you chose the wrong folder and you can simply try again by selecting a new folder either a level up or down.
+
+Unfortunately, the inability to display files when in folder-picker mode is a limitation of the Windows operating system and not something we can work around.
+
+### Bugs
+
+These are issues we have found that we are aware of and that need fixing. This section of the User Manual is intended for bugs that we think you are likely to encounter, so if you encounter an issue please check this section first to see if it's already on our radar. For an exhaustive list of **all** issues, please go to the [Issues](https://github.com/cxl-garage/desktop-app-sentinel/issues) section. If you encounter anything not in this list, please [open a New Issue ticket](https://github.com/cxl-garage/desktop-app-sentinel/issues/new).
+
+**List of bugs:**
+
+- [ ] The downloaded log file from the "Logs" page does not match exactly the logs shown in the app. Specifically, only the first line of an error is shown in the log file, rather than the fully expanded error.
 
 # Troubleshooting
 
