@@ -54,7 +54,33 @@ When you first open Sentinel Desktop you will be shown the "Run your model" page
 
 ![Screenshot of the "Run Your Model" view, with annotated numbers 1 through 6](https://github.com/cxl-garage/desktop-app-sentinel/blob/main/assets/wiki/run-your-model.png?raw=true)
 
-WIP
+1. **Select Model:** Select your model's **folder** here. If your model came in a zip file, remember to unzip it and then choose the appropriate folder that contains the `config.json` file. For example, if your model's folder structure is:
+
+```bash
+osa_1885_0
+├── 1885_2.tflite
+├── README.md
+├── config.json
+└── data
+    └── 0
+        └── more model files
+```
+Then the folder you want to choose here is the top-level one ("osa_1885_0). You always want to choose the folder immediately above `config.json`.
+
+2. **Import Dataset:** Select the **folder** containing all the images you want to run your model against. If your images are in a zip file, remember to extract the images first. It is totally fine if your dataset has nested directories. Sentinel Desktop will find all the images within all directories that are inside the folder you chose to import.
+
+3. **Output Style:** Select the type of output folder structure you want after running the model. By default, running a model will **always** create the following: processed images with bounding boxes around any detected animals, a `detections.csv` listing all image files and the detection metadata, and an `output.log` file with the model's logs during execution. However, the way the output images are structured within this output folder varies based on the "output style." There are four choices:
+    * Class: this will create an output folder with subfolders for each type of animal that was found (e.g. "Human," "Jaguar," "Tapir,", etc.). A "blank" folder will be created to hold all images in which nothing was found. 
+    * Hierarchy: this will create an output folder with subfolders that mirror the folder structure of the input dataset.
+    * Flat: this will create an output folder containing all processed images with no subfolders.
+    * None: this will not create any processed images. It will only create a `detections.csv` file and a `output.log` file. This is useful for when you only need to know which images contained animals, but you don't actually need the processed images which highlight the detected animals. In that case, the output CSV is sufficient to know which images contained animals.
+
+4. **Confidence Threshold:** Select the level of sensitivity you want for the model. A higher confidence threshold means that the model has to be even more confident before deciding that an animal was detected.
+
+5. **Save results to:** Select the output folder for all processed images. For example, if you choose the folder `"My Images"`, then a subfolder will automatically be created with the name of the model and the timestamp. For example, if you ran the model "jaguar_model" on July 1, 2024, at 10:30 AM (with 15 seconds), then a folder called `"jaguar_model-2024-07-01_10.30.15"` will be created inside `"My Images."`
+
+6. **Processing images panel:** This panel displays your model execution. As images get processed, they will show up here. You can use this to track your model's progress.
+
 
 # Viewing previous results
 
