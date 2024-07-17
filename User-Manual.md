@@ -12,6 +12,7 @@ Sentinel Desktop allows users to execute [Conservation X Lab's](conservationxlab
 - [Running a model](#running-a-model)
 - [Viewing previous results](#viewing-previous-results)
 - [Viewing logs](#viewing-logs)
+- [Settings page](#more-models)
 - [Settings page](#settings-page)
 - [Known Issues](#known-issues)
   - [Running models on Apple Silicone chips](#running-models-on-apple-silicone-chips)
@@ -105,16 +106,6 @@ If you click on the "Logs" button in the left sidebar you will be taken to this 
 
 Other than reporting issues, this page should be rarely (if ever) needed.
 
-# Settings page
-
-![Screenshot of the "Settings" page](https://github.com/cxl-garage/desktop-app-sentinel/blob/main/assets/wiki/settings-page.png?raw=true)
-
-Clicking on the "Settings" button in the left sidebar opens this page. Here you can see the status of the pre-requisites needed to run models in Sentinel Desktop.
-
-1. Docker Desktop status: this section tells you if [Docker Desktop](https://www.docker.com/products/docker-desktop/) is installed **and** running. If not, manually start Docker Desktop (or install it first, if you haven't already). Sentinel Desktop cannot install and run Docker Desktop for you.
-
-2. TensorFlow status: this section tells you if the [TensorFlow Serving](https://www.tensorflow.org/tfx/guide/serving) Docker image is installed. Sentinel Desktop uses Docker Desktop to run the TensorFlow Serving image, which is what actually executes the models! Without TensorFlow, your models cannot run. Fortunately, this image can be downloaded and installed straight from Sentinel Desktop. If it is not installed already, you will see an "Install" button here. Click on it and wait for the installation to complete.
-
 # More Models
 
 ![Screenshot of the "More Models" page](https://github.com/cxl-garage/desktop-app-sentinel/blob/main/assets/wiki/more-models-page.png?raw=true)
@@ -124,6 +115,15 @@ Clicking on the "More Models" button in the left sidebar opens this page. Here y
 > [!IMPORTANT]
 > This is the only part of the app that requires internet connection. Models cannot be downloaded while offline; you need internet connectivity to download a new model. Once a model is downloaded and stored in your computer, you can then use Sentinel Desktop to run this model while disconnected from the internet.
 
+# Settings page
+
+![Screenshot of the "Settings" page with annotated numbers 1 and 2](https://github.com/cxl-garage/desktop-app-sentinel/blob/main/assets/wiki/settings-page.png?raw=true)
+
+Clicking on the "Settings" button in the left sidebar opens this page. Here you can see the status of the pre-requisites needed to run models in Sentinel Desktop.
+
+1. Docker Desktop status: this section tells you if [Docker Desktop](https://www.docker.com/products/docker-desktop/) is installed **and** running. If not, manually start Docker Desktop (or install it first, if you haven't already). Sentinel Desktop cannot install and run Docker Desktop for you.
+
+2. TensorFlow status: this section tells you if the [TensorFlow Serving](https://www.tensorflow.org/tfx/guide/serving) Docker image is installed. Sentinel Desktop uses Docker Desktop to run the TensorFlow Serving image, which is what actually executes the models! Without TensorFlow, your models cannot run. Fortunately, this image can be downloaded and installed straight from Sentinel Desktop. If it is not installed already, you will see an "Install" button here. Click on it and wait for the installation to complete.
 
 # Known Issues
 
