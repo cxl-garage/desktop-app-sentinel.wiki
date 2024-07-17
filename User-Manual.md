@@ -15,7 +15,9 @@ Sentinel Desktop allows users to execute [Conservation X Lab's](conservationxlab
 - [Settings page](#more-models)
 - [Settings page](#settings-page)
 - [Known Issues](#known-issues)
-  - [Running models on Apple Silicone chips](#running-models-on-apple-silicone-chips)
+  - [Macs with Apple Silicone chips](#macs-with-apple-silicone-chips)
+  - [Microsoft Windows](#microsoft-windows)
+  - [Bugs](#bugs)
 - [Troubleshooting](#troubleshooting)
   - [Why did my model fail?](#why-did-my-model-fail)
   - [I can't view the images from my previous results](#i-cant-view-the-images-from-my-previous-results)
@@ -127,7 +129,7 @@ Clicking on the "Settings" button in the left sidebar opens this page. Here you 
 
 # Known Issues
 
-## Apple Silicone chips
+## Macs with Apple Silicone chips
 
 **Models run slowly or time out**
 
@@ -135,7 +137,7 @@ Unfortunately, [TensorFlow Serving](https://www.tensorflow.org/tfx/guide/serving
 
 Running models on Macs with Intel chips or Windows computers will not face this problem. Unfortunately this is a problem that must be resolved by TensorFlow to properly support Apple Silicone chip computers in their Serving image.
 
-## Windows OS
+## Microsoft Windows
 
 **Windows' folder picker does not display `config.json` when selecting a folder that contains a model**
 
@@ -145,7 +147,7 @@ The easiest guideline to follow is that any valid model will contain a `config.j
 
 Unfortunately, the inability to display files when in folder-picker mode is a limitation of the Windows operating system and not something we can work around.
 
-### Bugs
+## Bugs
 
 These are issues we have found that we are aware of and that need fixing. This section of the User Manual is intended for bugs that we think you are likely to encounter, so if you encounter an issue please check this section first to see if it's already on our radar. For an exhaustive list of **all** issues, please go to the [Issues](https://github.com/cxl-garage/desktop-app-sentinel/issues) section. If you encounter anything not in this list, please [open a New Issue ticket](https://github.com/cxl-garage/desktop-app-sentinel/issues/new).
 
