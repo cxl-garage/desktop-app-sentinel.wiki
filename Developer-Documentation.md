@@ -48,7 +48,11 @@ Usually, other than `yarn make-db` (which you should have run as part of local s
 
 ## Data migrations
 
-TBD
+If the database schema ever needs to change, follow [Prisma's documentation](https://www.prisma.io/docs/orm/prisma-migrate/workflows/data-migration) on how to create new data migrations so that users do not suffer a loss of data when their local databases migrate. When a user starts the Sentinel Desktop app, we automatically run a database migration command.
+
+> [!IMPORTANT]
+> If you are pushing changes that require database migrations, **always** test your **production bundle** by generating a new package with `yarn package`, then running it and verifying that the database schema migrated **without any loss of data**. Never publish a new release if you haven't tested the bundled app that will be distributed in production.
+
 
 ## Running Prisma commands within the desktop app
 
