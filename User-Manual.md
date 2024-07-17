@@ -99,7 +99,11 @@ Remember that all images are stored locally (not in the cloud), so this does not
 
 # Viewing logs
 
-WIP
+![Screenshot of the "Logs" view](https://github.com/cxl-garage/desktop-app-sentinel/blob/main/assets/wiki/viewing-logs.png?raw=true)
+
+If you click on the "Logs" button in the left sidebar you will be taken to this view. From here you will see a list of every model execution you have run. If you click to expand any of these, you will see the detailed logs from each model execution. If anything went wrong during the model execution, you can click on the "Report issue" button to send an email to CXL support. Click on "Download log file" and attach the log file to your email so that the CXL team can review it.
+
+Other than reporting issues, this view should be rarely (if ever) needed.
 
 # Settings page
 
