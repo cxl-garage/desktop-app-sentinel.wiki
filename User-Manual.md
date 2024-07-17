@@ -86,7 +86,16 @@ Then the folder you want to choose here is the top-level one ("osa_1885_0). You 
 
 ![Screenshot of the "Past Results" view](https://github.com/cxl-garage/desktop-app-sentinel/blob/main/assets/wiki/past-results.png?raw=true)
 
-WIP
+Clicking on "Past results" in the left sidebar opens the view shown above. Here you will be able to see a summary of all past model executions you've done. It is sorted by date, with most recent executions at the top. In each summary you will be able to see the number of images that were processed and how many were empty (i.e. no animals were detected) and how many had "Objects" (i.e. animals) that were found. The term "Objects" is used as this is a more general term for a detection because, technically, a model can be trained to find any type of object, not just animals.
+
+> [!IMPORTANT]
+> Remember that this app works entirely **offline**. This means that the images are stored in your local hard drive, in the output folder listed next to the "Saved to folder" label. Your processed images are **not** stored in the cloud. This means that if you were to manually rename, move, or delete the output folder then they will no longer show up in this view, because they will no longer be where Sentinel Desktop expects them to be. In that case what you'd see is the following:
+
+![Screenshot of the "Past Results" view when an output folder cannot be found](https://github.com/cxl-garage/desktop-app-sentinel/blob/main/assets/wiki/past-results-not-found.png?raw=true)
+
+In the screenshot above, we see a model execution from July 11 (7/11/2024) but where the output folder could not be found.
+
+Remember that all images are stored locally (not in the cloud), so this does not mean your processed images have been lost. They are still in your hard drive. This just means that Sentinel Desktop cannot find them because the original output folder may have been renamed or moved. You can fix this by clicking "Update directory" to tell Sentinel Desktop where the new location of the output images are. This will then map the July 11 model execution to the new output folder so that the images can load.
 
 # Viewing logs
 
