@@ -52,7 +52,7 @@ Once Docker Desktop is running and TensorFlow Serving has been installed, the wa
 
 When you first open Sentinel Desktop you will be shown the "Run your model" page.
 
-![Screenshot of the "Run Your Model" view, with annotated numbers 1 through 6](https://github.com/cxl-garage/desktop-app-sentinel/blob/main/assets/wiki/run-your-model.png?raw=true)
+![Screenshot of the "Run Your Model" page, with annotated numbers 1 through 6](https://github.com/cxl-garage/desktop-app-sentinel/blob/main/assets/wiki/run-your-model.png?raw=true)
 
 1. **Select Model:** Select your model's **folder** here. If your model came in a zip file, remember to unzip it and then choose the appropriate folder that contains the `config.json` file. For example, if your model's folder structure is:
 
@@ -84,14 +84,14 @@ Then the folder you want to choose here is the top-level one ("osa_1885_0). You 
 
 # Viewing previous results
 
-![Screenshot of the "Past Results" view](https://github.com/cxl-garage/desktop-app-sentinel/blob/main/assets/wiki/past-results.png?raw=true)
+![Screenshot of the "Past Results" page](https://github.com/cxl-garage/desktop-app-sentinel/blob/main/assets/wiki/past-results.png?raw=true)
 
-Clicking on "Past results" in the left sidebar opens the view shown above. Here you will be able to see a summary of all past model executions you've done. It is sorted by date, with most recent executions at the top. In each summary you will be able to see the number of images that were processed and how many were empty (i.e. no animals were detected) and how many had "Objects" (i.e. animals) that were found. The term "Objects" is used as this is a more general term for a detection because, technically, a model can be trained to find any type of object, not just animals.
+Clicking on "Past results" in the left sidebar opens the page shown above. Here you will be able to see a summary of all past model executions you've done. It is sorted by date, with most recent executions at the top. In each summary you will be able to see the number of images that were processed and how many were empty (i.e. no animals were detected) and how many had "Objects" (i.e. animals) that were found. The term "Objects" is used as this is a more general term for a detection because, technically, a model can be trained to find any type of object, not just animals.
 
 > [!IMPORTANT]
-> Remember that this app works entirely **offline**. This means that the images are stored in your local hard drive, in the output folder listed next to the "Saved to folder" label. Your processed images are **not** stored in the cloud. This means that if you were to manually rename, move, or delete the output folder then they will no longer show up in this view, because they will no longer be where Sentinel Desktop expects them to be. In that case what you'd see is the following:
+> Remember that this app works entirely **offline**. This means that the images are stored in your local hard drive, in the output folder listed next to the "Saved to folder" label. Your processed images are **not** stored in the cloud. This means that if you were to manually rename, move, or delete the output folder then they will no longer show up in this page, because they will no longer be where Sentinel Desktop expects them to be. In that case what you'd see is the following:
 
-![Screenshot of the "Past Results" view when an output folder cannot be found](https://github.com/cxl-garage/desktop-app-sentinel/blob/main/assets/wiki/past-results-not-found.png?raw=true)
+![Screenshot of the "Past Results" page when an output folder cannot be found](https://github.com/cxl-garage/desktop-app-sentinel/blob/main/assets/wiki/past-results-not-found.png?raw=true)
 
 In the screenshot above, we see a model execution from July 11 (7/11/2024) but where the output folder could not be found.
 
@@ -99,15 +99,31 @@ Remember that all images are stored locally (not in the cloud), so this does not
 
 # Viewing logs
 
-![Screenshot of the "Logs" view](https://github.com/cxl-garage/desktop-app-sentinel/blob/main/assets/wiki/viewing-logs.png?raw=true)
+![Screenshot of the "Logs" page](https://github.com/cxl-garage/desktop-app-sentinel/blob/main/assets/wiki/viewing-logs.png?raw=true)
 
-If you click on the "Logs" button in the left sidebar you will be taken to this view. From here you will see a list of every model execution you have run. If you click to expand any of these, you will see the detailed logs from each model execution. If anything went wrong during the model execution, you can click on the "Report issue" button to send an email to CXL support. Click on "Download log file" and attach the log file to your email so that the CXL team can review it.
+If you click on the "Logs" button in the left sidebar you will be taken to this page. From here you will see a list of every model execution you have run. If you click to expand any of these, you will see the detailed logs from each model execution. If anything went wrong during the model execution, you can click on the "Report issue" button to send an email to CXL support. Click on "Download log file" and attach the log file to your email so that the CXL team can review it.
 
-Other than reporting issues, this view should be rarely (if ever) needed.
+Other than reporting issues, this page should be rarely (if ever) needed.
 
 # Settings page
 
-WIP
+![Screenshot of the "Settings" page](https://github.com/cxl-garage/desktop-app-sentinel/blob/main/assets/wiki/settings-page.png?raw=true)
+
+Clicking on the "Settings" button in the left sidebar opens this page. Here you can see the status of the pre-requisites needed to run models in Sentinel Desktop.
+
+1. Docker Desktop status: this section tells you if [Docker Desktop](https://www.docker.com/products/docker-desktop/) is installed **and** running. If not, manually start Docker Desktop (or install it first, if you haven't already). Sentinel Desktop cannot install and run Docker Desktop for you.
+
+2. TensorFlow status: this section tells you if the [TensorFlow Serving](https://www.tensorflow.org/tfx/guide/serving) Docker image is installed. Sentinel Desktop uses Docker Desktop to run the TensorFlow Serving image, which is what actually executes the models! Without TensorFlow, your models cannot run. Fortunately, this image can be downloaded and installed straight from Sentinel Desktop. If it is not installed already, you will see an "Install" button here. Click on it and wait for the installation to complete.
+
+# More Models
+
+![Screenshot of the "More Models" page](https://github.com/cxl-garage/desktop-app-sentinel/blob/main/assets/wiki/more-models-page.png?raw=true)
+
+Clicking on the "More Models" button in the left sidebar opens this page. Here you can click on "Browse Now" to browse CXL's marketplace of machine learning models.
+
+> [!IMPORTANT]
+> This is the only part of the app that requires internet connection. Models cannot be downloaded while offline; you need internet connectivity to download a new model. Once a model is downloaded and stored in your computer, you can then use Sentinel Desktop to run this model while disconnected from the internet.
+
 
 # Known Issues
 
