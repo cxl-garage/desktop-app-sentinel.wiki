@@ -84,6 +84,8 @@ Then the folder you want to choose here is the top-level one ("osa_1885_0). You 
 
 # Viewing previous results
 
+![Screenshot of the "Past Results" view](https://github.com/cxl-garage/desktop-app-sentinel/blob/main/assets/wiki/past-results.png?raw=true)
+
 WIP
 
 # Viewing logs
