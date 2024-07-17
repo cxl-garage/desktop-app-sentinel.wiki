@@ -1,9 +1,5 @@
 Sentinel Desktop allows users to execute [Conservation X Lab's](conservationxlabs.com) image processing models entirely offline via their own computers.
 
-> [!WARNING]
-> This manual is still being written and is not ready for distribution.
-
-
 #### Table of Contents
 
 - [Installation](#installation)
@@ -157,12 +153,25 @@ These are issues we have found that we are aware of and that need fixing. This s
 
 # Troubleshooting
 
-WIP
-
 ## Why did my model fail?
 
-WIP
+There are many reasons a model may fail to execute or to complete.
+
+1. The model may be misconfigured.
+    * Open the model's folder and verify that the following items exist: a `config.json` file and a folder named `data` that contains another folder named `0` (the number zero).
+    * The `config.json` file may be misconfigured. Open this file and verify that the following keys exist: `"inputSize"` mapped to an integer and `"framework"` mapped to either `"AutoML"` or `"YOLOv5".
+    * If you are not sure if your `config.json` is correctly configured, send it to CXL for verification.
+2. The model may have run out of memory during execution.
+    * By default, Sentinel Desktop attempts to run models on 3 threads in parallel, so that 3 images can process at a time. This reduces processing time of datasets significantly. However, some models (such as MegaDetector) are large and require a lot of memory to run, making it prohibitive to run multiple threads at once on personal computers. Sentinel Desktop detects when it runs out of memory and automatically attempts to run the model again with two threads, and then with one thread if it fails again. If it still fails after attempting to run on a single thread, then it's likely you may have to adjust your memory settings in Docker.
+    * Open Docker Desktop, go to the Preferences page, select Resources, and increase the Memory slider to 12 GB or higher (some models may require up to 16 GB to run).
+
+![Screenshot of Docker Desktop's "Preferences," in the "Resources" tab, with an arrow pointing to the memory slider saying "Adjust this"](https://github.com/cxl-garage/desktop-app-sentinel/blob/main/assets/wiki/docker-memory.png?raw=true)
+
+3. The model may have timed out.
+    * If you see an image with a loading spinner for far too long then it's possible that the model is timing out. You can go to the "Logs" page, expand your model's logs, and if you see errors that says `"Error received from Tensorflow server: Timed out waiting for notification"` then you're facing a timeout issue. Unfortunately this is a case of a model being too large to be able to execute on personal computers. If you are using a Mac on an Apple Silicone chip, then this is the most probable issue and the model will likely finish successfully on Intel chips or Windows computers.
+
+For any of the above problems, please reach out to CXL for support on how to work around these. We always recommend going to the "Logs" page to copy the logs and include them in the email you send to CXL support.
 
 ## I can't view the images from my previous results
 
-WIP
+Please refer to the [Viewing previous results](#viewing-previous-results) section. It is possible that you may have moved or renamed your output folder, so Sentinel Desktop can no longer find it because it is different from its original location. You will need to click "Update directory" and point Sentinel Desktop to the new location of your images so they can be displayed in the app.
