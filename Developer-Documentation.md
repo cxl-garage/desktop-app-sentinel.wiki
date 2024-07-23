@@ -199,6 +199,19 @@ Currently the code signing is configured in two places. First, in `package.json`
 
 And then in [`scripts/customWindowsSign.js`](https://github.com/cxl-garage/desktop-app-sentinel/blob/main/scripts/customWindowsSign.js) we have the script that calls `smctl` to sign the app.
 
+## Bundling Prisma
+
+> [!NOTE]
+> At the time of writing, Prisma is being bundled successfully with the app when packaging. This section is here just for completeness in case changes ever need to be done to how Prisma is bundled.
+
+Prisma adds some difficulty to the bundling process because Prisma migrations need to occur at runtime. This means that the Prisma binaries need to be included in the app bundle. The main challenge here is ensuring that the appropriate OS-specific binary is included for its corresponding build (e.g. the Windows Prisma binaries needs to be included for the Windows build of Sentinel Desktop).
+
+To do this there were 3 changes that were made to the build configuration:
+
+1. Any Prisma files are excluded from the internal app bundle (this happens in package.json's `"build.files"`)
+2. All Prisma files are added to the app bundle's external resources (this happens in package.json's `"build.extraResources`")
+3. The appropriate Prisma binaries are copied from the `bin/` directory (at the root of the repo) to the appropriate directory in `node_modules`
+
 ### Upgrading Prisma binaries
 
 Prisma binary versions should be kept in sync with the library version in `package.json`.
@@ -220,16 +233,3 @@ If you need to upgrade binaries, you will need to find and download the newest P
 4. Remove the previous binaries.
 
 5. Run `yarn package` to generate the Windows and Mac installers.
-
-## Bundling Prisma
-
-> [!NOTE]
-> At the time of writing, Prisma is being bundled successfully with the app when packaging. This section is here just for completeness in case changes ever need to be done to how Prisma is bundled.
-
-Prisma adds some difficulty to the bundling process because Prisma migrations need to occur at runtime. This means that the Prisma binaries need to be included in the app bundle. The main challenge here is ensuring that the appropriate OS-specific binary is included for its corresponding build (e.g. the Windows Prisma binaries needs to be included for the Windows build of Sentinel Desktop).
-
-To do this there were 3 changes that were made to the build configuration:
-
-1. Any Prisma files are excluded from the internal app bundle (this happens in package.json's `"build.files"`)
-2. All Prisma files are added to the app bundle's external resources (this happens in package.json's `"build.extraResources`")
-3. The appropriate Prisma binaries are copied from the `bin/` directory (at the root of the repo) to the appropriate directory in `node_modules`
