@@ -15,6 +15,8 @@ Sentinel Desktop is an offline Electron desktop app to run Conservation X Labs' 
     - [Windows: Code signing configuration](#windows-code-signing-configuration)
   - [Bundling prisma](#bundling-prisma)
     - [Upgrading Prisma binaries](#upgrading-prisma-binaries)
+- [Publishing new releases](#publishing-new-releases)
+  - [Configuring app publishing](#configuring-app-publishing)
 
 # Stack
 
@@ -208,7 +210,7 @@ brew install jsign
 brew install osslsigncode
 ```
 
-**6. Try to code sign!**
+**6. Run the code signing!**
 
 At this stage, you can just run `yarn package` to generate a new app bundle, which will also generate a new windows `.exe` file in the `release/build` directory. By default, packaging the app will attempt to code sign thanks to this section in our `package.json`:
 
@@ -292,3 +294,33 @@ If you need to upgrade binaries, you will need to find and download the newest P
 4. Remove the previous binaries.
 
 5. Run `yarn package` to generate the Windows and Mac installers.
+
+# Publishing new releases 
+
+> [!NOTE]
+> Publishing a new release will only work if you are an owner of this NPM package. If you are not, then this step is not relevant (or possible) for you. If you need permissions to publish new releases, contact the NPM owner of this package for permissions.
+
+To publish a new release (assuming you have already configured your environment to allow publishing), follow these steps:
+
+1. Bump up the version number in `release/app/package.json`
+2. Make a new commit for the updated version number and push to `main`.
+3. Run `yarn publish`
+4. Enter the same version number as in step 1 when prompted.
+5. Enter your npm login details when prompted.
+6. Wait for the publish to complete.
+7. As an annoying quirk, this process will also now bump the version number in the root `package.json`. Make one more commit just for this minor change and push it to `main` as well. Our bundled app requires the package.json in `release/app` to be correct (which is why you update this in step 1 before building), but the `electron-builder` tool that we use for publishing requires and manages the version number in the root `package.json`.
+
+## Configuring app publishing
+
+1. Create an [NPM account](https://www.npmjs.com/) if you don't already have one.
+2. Ask a package owner to be added as a package owner on NPM.
+3. Create a github personal access token (go to Settings > Developer Settings > Personal access tokens > Tokens (classic)) with `repo` permissions.
+4. Add a new environment variable to your `.bash_profile` or `.zshrc` with this token
+
+```bash
+export GITHUB_TOKEN="<your personal github access token>"
+```
+
+Now you should be able to run `yarn publish`, authenticate with NPM, and push new releases automatically to github.
+
+Any new releases will automatically generate their description using all commits since the last release. If you want a more user-friendly release description, you will need to manually edit it yourself in the release page in GitHub.
