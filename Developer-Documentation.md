@@ -91,13 +91,13 @@ You should only need to do the following steps once.
 
 1. If your private key is already in a `.p12` file, you will need to export it into a `.pem` file:
 
-```
+```bash
 openssl pkcs12 -in PATH_TO_P12_FILE -nocerts -out YOUR_PRIVATE_KEY.pem
 ```
 
 2. Once you have your private key in a `.pem` file, you will need to combine it with your certificate into a single `.p12` file:
 
-```
+```bash
 openssl pkcs12 -export -inkey PATH_TO_PEM_FILE -in PATH_TO_CER_FILE -legacy -out YOUR_NEW_COMBINED_CERT.p12
 ```
 
@@ -107,7 +107,7 @@ openssl pkcs12 -export -inkey PATH_TO_PEM_FILE -in PATH_TO_CER_FILE -legacy -out
 
 In your `.env` file, you will need the following three variables:
 
-```
+```bash
 CSC_LINK="path/to/your/certificate.p12"
 CSC_KEY_PASSWORD="your_password"
 CSC_NAME="Certificate name from your keychain"
@@ -125,7 +125,7 @@ CSC_NAME="Certificate name from your keychain"
 
 If you ever need to code sign an app manually during development (for example, if you are testing a new certificate), you can use:
 
-```
+```bash
 codesign --verbose=4 -s "YOUR_CERTIFICATE_COMMON_NAME" --deep --force PATH_TO_SENTINEL_DESKTOP_APP.app
 ```
 
@@ -133,7 +133,7 @@ codesign --verbose=4 -s "YOUR_CERTIFICATE_COMMON_NAME" --deep --force PATH_TO_SE
 
 You can check an app's code signed status by running:
 
-```
+```bash
 codesign --deep --verify --verbose=4 PATH_TO_YOUR_APP.app
 ```
 
@@ -145,7 +145,7 @@ Notarization is only needed for Mac apps. Notarization occurs during the packagi
 
 If this is your first time setting up your environment for notarization, then you will need your Apple ID, your app-specific password (**not** your Apple account password), and your team id (which you can find in your Apple developer account). Then add these variables to your `.env` file at the root of the project:
 
-```
+```bash
 APPLE_ID="yourname@yourdomain.com"
 APPLE_APP_SPECIFIC_PASSWORD="abcd-efg-hijk-lmnop"
 APPLE_TEAM_ID="12345ABCDEF"
@@ -155,40 +155,64 @@ The [`.env.sample`](https://github.com/cxl-garage/desktop-app-sentinel/blob/main
 
 ### Windows: Code signing configuration
 
-> [!WARNING]
-> This section is a work in progress and needs to be updated.
-
 For Windows there are a few options for valid Certificate Authorities. We use [Digicert](https://www.digicert.com/).
 
-> [!WARNING]
-> Code signing for Windows is not yet working successfully. This section will outline what has currently been set up, but it is still a work in progress.
+Digicert uses cloud-based signing. This means that Digicert manages your certificate's private key. This is different from code signing for Mac, where you are expected to have both the certificate and private key bundled together in a `.p12` file.
 
-Digicert uses cloud-based signing. This means that Digicert manages your certificate's private key. At the time of signing, your certificate (which should be stored locally) is uploaded the cloud and Digicert fetches the private key and produces a valid electronic signature that can be used to sign the application. This is different from code signing for Mac, where you are expected to have both the certificate and private key bundled together in a `.p12` file.
+**1. Installing SMCTL**
 
-To use Digicert's cloud-based signing, you will need to use Digicert's [Signing Manager Controller (SMCTL)](https://docs.digicert.com/es/digicert-keylocker/tools/signing-tools/smctl.html). Once this is downloaded and installed, you should have the `smctl` command available.
+To use Digicert's cloud-based signing, you will need to use Digicert's [Signing Manager Controller (SMCTL)](https://docs.digicert.com/es/digicert-keylocker/tools/signing-tools/smctl.html). Once this is downloaded and installed, you should have the `smctl` command available in your terminal. You may find that the download is just a `smctl` unix executable file, in which case "installation" is as simple as copying the unix binary to `/usr/local/bin/` so that it can be found when you execute `smctl` in your terminal.
 
-> [!NOTE]
-> SMCTL is just a unix command and installation is different from other apps. Firstly, if you have issues opening the `.dmg` on a Mac, run `sudo spctl --master-disable` to disable your Mac's Gatekeeper settings just to open the dmg. Then, copy the unix app in the dmg to `/usr/local/bin`. Once you open a new terminal session you should be able to run `smctl`
+In your terminal, run `which smctl` to verify that the SMCTL command exists now.
 
-**Configuring SMCTL**
+**2. Configuring SMCTL**
 
-SMCTL requires setting up environment variables to point to your Digicert certificate and account. You will need to configure the following variables in your `.bash_profile` or `.zshrc` (whichever your OS uses).
+SMCTL requires setting up environment variables to point to your Digicert certificate and account. You will need to configure the following variables in your `.bash_profile` or `.zshrc` (whichever your terminal uses). These variables do **not** go in the `.env` file we've been using at the root of our project.
 
-```
+```bash
+# DigiCert client authentication certificate details
+export SM_CLIENT_CERT_FILE=/path/to/your/locally/saved/Certificate_pkcs12.p12
+export SM_CLIENT_CERT_PASSWORD="<password for client certificate>"
 export SM_API_KEY="API KEY GENERATED FROM DIGICERT ONE"
 export SM_HOST="https://clientauth.one.digicert.com"
-export SM_CLIENT_CERT_FILE=/path/to/your/locally/saved/cert_file.crt
-export SM_CLIENT_CERT_PASSWORD=""
-export SM_KEYPAIR_NAME=""
 ```
 
-Once this is configured, you can run `yarn package` to build the app. Unfortunately, as of right now you will see error messages when building the Windows app that signing failed.
+Run `smctl healthcheck` to test the validity of your configuration. If you get something that says `Status: Connected` it means that your configuration is working.
 
-**Debugging Windows Code Signing**
+**3. Set up a PKCS11 Properties file**
 
-Currently the code signing is configured in two places. First, in `package.json` in the `"build"` section we have:
+Follow the steps here: https://docs.digicert.com/fr/software-trust-manager/tools/cryptographic-libraries-and-frameworks/pkcs11-library.html
+
+At the end of this you should have a PKCS11 library file (likely named `smpkcs11.dylib` by default) stored locally and you should have created a file named `pkcs11properties.cfg` which should be co-located with the library file.
+
+Now, add another environment variable to your `.bash_profile` or `zshrc`:
+
+```bash
+export SM_PKCS11_PROPERTIES_FILE=/path/to/your/pkcs11properties.cfg
+```
+
+**4. Get the keypair name for your DigiCert certificate**
+
+Run `smctl keypair list` to get the list of keypairs. Under the `ALIAS` column, copy the keypair you will use. Now, let's add one more environment variable to your `.bash_profile` or `zshrc`:
+
+```bash
+export SM_KEYPAIR_NAME="key_xxxxxxx"
+```
+
+**5. Install code signing dependencies**
+
+We will install `jsign`, which is an SMCTL dependency for code signing, and then `osslsigncode` which lets you verify if a windows executable is code signed even if you're on a Mac.
 
 ```
+brew install jsign
+brew install osslsigncode
+```
+
+**6. Try to code sign!**
+
+At this stage, you can just run `yarn package` to generate a new app bundle, which will also generate a new windows `.exe` file in the `release/build` directory. By default, packaging the app will attempt to code sign thanks to this section in our `package.json`:
+
+```json
 "win": {
   "target": [
     "nsis"
@@ -197,7 +221,42 @@ Currently the code signing is configured in two places. First, in `package.json`
 },
 ```
 
-And then in [`scripts/customWindowsSign.js`](https://github.com/cxl-garage/desktop-app-sentinel/blob/main/scripts/customWindowsSign.js) we have the script that calls `smctl` to sign the app.
+If you ever need to make changes to the code signing script, then `scripts/custonWindowsSign.js` is what you'll want to edit.
+
+If you already had a bundled `.exe` file and you wanted to manually code sign it, you can run smctl directly using:
+
+```bash
+smctl sign --input "path/to/Sentinel Desktop Setup.exe" --keypair-alias $SM_KEYPAIR_NAME --config-file $SM_PKCS11_PROPERTIES_FILE -vvv
+```
+
+**7. Verify that code signing worked**
+
+You can verify that code signing worked by using the osslsigncode package.
+
+```bash
+osslsigncode verify -in "path/to/Sentinel Desktop Setup.exe"
+```
+
+A successfully code signed Windows executable will say something like this:
+
+```
+Signature CRL verification: ok
+Signature verification: ok
+
+Number of verified signatures: 1
+Succeeded
+```
+
+If it did not codesign successfully, it will say something like this:
+
+```
+Current PE checksum   : 00000000
+Calculated PE checksum: 09B12B55
+Warning: invalid PE checksum
+No signature found
+Unable to extract existing signature
+Failed
+```
 
 ## Bundling Prisma
 
