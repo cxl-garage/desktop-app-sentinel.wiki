@@ -15,6 +15,7 @@ Sentinel Desktop is an offline Electron desktop app to run Conservation X Labs' 
     - [Windows: Code signing configuration](#windows-code-signing-configuration)
   - [Bundling prisma](#bundling-prisma)
     - [Upgrading Prisma binaries](#upgrading-prisma-binaries)
+    - [Browsing the bundled Prisma database](#browsing-the-bundled-prisma-database)
 - [Publishing new releases](#publishing-new-releases)
   - [Configuring app publishing](#configuring-app-publishing)
 
@@ -294,6 +295,12 @@ If you need to upgrade binaries, you will need to find and download the newest P
 4. Remove the previous binaries.
 
 5. Run `yarn package` to generate the Windows and Mac installers.
+
+### Browsing the bundled Prisma database
+
+The path where the sqlite database is created can be found in [`src/main/util.ts`](https://github.com/cxl-garage/desktop-app-sentinel/blob/main/src/main/util.ts#L8) in the `DB_PATH` variable.
+
+While developing locally, the sqlite database is in `prisma/dev.db`. If the app is packaged (i.e. bundled using `yarn package`) then we use `app.getPath('userData')` to choose the directory location of `sentinel.db`. This is an Electron variable used to represent a common location to store user-writable data. The exact value of this variable will differ based on operating system. In MacOS, the 'userData' path is in `~/Library/Application Support/<your app name>`. Here you will be able to find and open `sentinel.db`. You can either use the command line to open it (`sqlite3 sentinel.db`) or download relational database browser, such as [Antares](https://github.com/antares-sql/antares) to explore the database.
 
 # Publishing new releases 
 
