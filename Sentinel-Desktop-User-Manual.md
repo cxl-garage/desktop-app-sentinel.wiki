@@ -167,6 +167,14 @@ There are many reasons a model may fail to execute or to complete.
 
 ![Screenshot of Docker Desktop's "Preferences," in the "Resources" tab, with an arrow pointing to the memory slider saying "Adjust this"](https://github.com/cxl-garage/desktop-app-sentinel/blob/main/assets/wiki/docker-memory.png?raw=true)
 
+Importantly, avoid increasing Docker's memory usage to exceed your computer's total RAM. On a Mac, you can find your computer's total RAM by clicking on the Apple logo in the top-left of your screen and selecting "About this Mac." This will open a small window with details about your Mac. You can find the total RAM highlighted in the screenshot below.
+
+<p align="center">
+<img src="https://github.com/cxl-garage/desktop-app-sentinel/blob/main/assets/wiki/mac-ram.png?raw=true" width="400" alt="Screenshot of a Mac's 'About' window, highlighting where to find the computer's total RAM">
+</p>
+
+On a Windows 10 or Windows 11 computer, you can find your total RAM by opening the Windows Start menu, type "About your PC" in the search and select the "About your PC" option that shows up. In the "Device Specifications" section, you will see an "Installed RAM" row which is your computer's total RAM.type "System" in the search bar, click on "System Information" then look for a row that says "Installed Physical Memory (RAM)" 
+
 3. The model may have timed out.
     * If you see an image with a loading spinner for far too long then it's possible that the model is timing out. You can go to the "Logs" page, expand your model's logs, and if you see errors that says `"Error received from Tensorflow server: Timed out waiting for notification"` then you're facing a timeout issue. Unfortunately this is a case of a model being too large to be able to execute on personal computers. If you are using a Mac on an Apple Silicone chip, then this is the most probable issue and the model will likely finish successfully on Intel chips or Windows computers.
 
