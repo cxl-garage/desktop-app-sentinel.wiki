@@ -37,7 +37,7 @@ _This section will be written once it's determined where Sentinel Desktop can be
 > [!IMPORTANT]
 > If you try starting Sentinel Desktop without running Docker Desktop or without having installed a TensorFlow Docker image, you will be shown a warning that some dependencies are missing.
 
-![Screenshot of the "Missing Dependencies" warning](https://github.com/cxl-garage/desktop-app-sentinel/blob/main/assets/wiki/missing-dependencies.png?raw=true)
+![Screenshot of the "Missing Dependencies" warning](https://github.com/cxl-garage/desktop-app-sentinel/blob/main/wiki-assets/missing-dependencies.png?raw=true)
 
 This warning tells you which pre-requisites are missing.
 
@@ -51,7 +51,7 @@ Once Docker Desktop is running and TensorFlow Serving has been installed, the wa
 
 When you first open Sentinel Desktop you will be shown the "Run your model" page.
 
-![Screenshot of the "Run Your Model" page, with annotated numbers 1 through 6](https://github.com/cxl-garage/desktop-app-sentinel/blob/main/assets/wiki/run-your-model.png?raw=true)
+![Screenshot of the "Run Your Model" page, with annotated numbers 1 through 6](https://github.com/cxl-garage/desktop-app-sentinel/blob/main/wiki-assets/run-your-model.png?raw=true)
 
 1. **Select Model:** Select your model's **folder** here. If your model came in a zip file, remember to unzip it and then choose the appropriate folder that contains the `config.json` file. For example, if your model's folder structure is:
 
@@ -83,14 +83,14 @@ Then the folder you want to choose here is the top-level one ("osa_1885_0). You 
 
 # Viewing previous results
 
-![Screenshot of the "Past Results" page](https://github.com/cxl-garage/desktop-app-sentinel/blob/main/assets/wiki/past-results.png?raw=true)
+![Screenshot of the "Past Results" page](https://github.com/cxl-garage/desktop-app-sentinel/blob/main/wiki-assets/past-results.png?raw=true)
 
 Clicking on "Past results" in the left sidebar opens the page shown above. Here you will be able to see a summary of all past model executions you've done. It is sorted by date, with most recent executions at the top. In each summary you will be able to see the number of images that were processed and how many were empty (i.e. no animals were detected) and how many had "Objects" (i.e. animals) that were found. The term "Objects" is used as this is a more general term for a detection because, technically, a model can be trained to find any type of object, not just animals.
 
 > [!IMPORTANT]
 > Remember that this app works entirely **offline**. This means that the images are stored in your local hard drive, in the output folder listed next to the "Saved to folder" label. Your processed images are **not** stored in the cloud. This means that if you were to manually rename, move, or delete the output folder then they will no longer show up in this page, because they will no longer be where Sentinel Desktop expects them to be. In that case what you'd see is the following:
 
-![Screenshot of the "Past Results" page when an output folder cannot be found](https://github.com/cxl-garage/desktop-app-sentinel/blob/main/assets/wiki/past-results-not-found.png?raw=true)
+![Screenshot of the "Past Results" page when an output folder cannot be found](https://github.com/cxl-garage/desktop-app-sentinel/blob/main/wiki-assets/past-results-not-found.png?raw=true)
 
 In the screenshot above, we see a model execution from July 11 (7/11/2024) but where the output folder could not be found.
 
@@ -98,7 +98,7 @@ Remember that all images are stored locally (not in the cloud), so this does not
 
 # Viewing logs
 
-![Screenshot of the "Logs" page](https://github.com/cxl-garage/desktop-app-sentinel/blob/main/assets/wiki/viewing-logs.png?raw=true)
+![Screenshot of the "Logs" page](https://github.com/cxl-garage/desktop-app-sentinel/blob/main/wiki-assets/viewing-logs.png?raw=true)
 
 If you click on the "Logs" button in the left sidebar you will be taken to this page. From here you will see a list of every model execution you have run. If you click to expand any of these, you will see the detailed logs from each model execution. If anything went wrong during the model execution, you can click on the "Report issue" button to send an email to CXL support. Click on "Download log file" and attach the log file to your email so that the CXL team can review it.
 
@@ -106,7 +106,7 @@ Other than reporting issues, this page should be rarely (if ever) needed.
 
 # More Models
 
-![Screenshot of the "More Models" page](https://github.com/cxl-garage/desktop-app-sentinel/blob/main/assets/wiki/more-models-page.png?raw=true)
+![Screenshot of the "More Models" page](https://github.com/cxl-garage/desktop-app-sentinel/blob/main/wiki-assets/more-models-page.png?raw=true)
 
 Clicking on the "More Models" button in the left sidebar opens this page. Here you can click on "Browse Now" to browse CXL's marketplace of machine learning models.
 
@@ -115,7 +115,7 @@ Clicking on the "More Models" button in the left sidebar opens this page. Here y
 
 # Settings page
 
-![Screenshot of the "Settings" page with annotated numbers 1 and 2](https://github.com/cxl-garage/desktop-app-sentinel/blob/main/assets/wiki/settings-page.png?raw=true)
+![Screenshot of the "Settings" page with annotated numbers 1 and 2](https://github.com/cxl-garage/desktop-app-sentinel/blob/main/wiki-assets/settings-page.png?raw=true)
 
 Clicking on the "Settings" button in the left sidebar opens this page. Here you can see the status of the pre-requisites needed to run models in Sentinel Desktop.
 
@@ -165,12 +165,12 @@ There are many reasons a model may fail to execute or to complete.
     * By default, Sentinel Desktop attempts to run models on 3 threads in parallel, so that 3 images can process at a time. This reduces processing time of datasets significantly. However, some models (such as MegaDetector) are large and require a lot of memory to run, making it prohibitive to run multiple threads at once on personal computers. Sentinel Desktop detects when it runs out of memory and automatically attempts to run the model again with two threads, and then with one thread if it fails again. If it still fails after attempting to run on a single thread, then it's likely you may have to adjust your memory settings in Docker.
     * Open Docker Desktop, go to the Preferences page, select Resources, and increase the Memory slider to 12 GB or higher (some models may require up to 16 GB to run).
 
-![Screenshot of Docker Desktop's "Preferences," in the "Resources" tab, with an arrow pointing to the memory slider saying "Adjust this"](https://github.com/cxl-garage/desktop-app-sentinel/blob/main/assets/wiki/docker-memory.png?raw=true)
+![Screenshot of Docker Desktop's "Preferences," in the "Resources" tab, with an arrow pointing to the memory slider saying "Adjust this"](https://github.com/cxl-garage/desktop-app-sentinel/blob/main/wiki-assets/docker-memory.png?raw=true)
 
 Importantly, avoid increasing Docker's memory usage to exceed your computer's total RAM. On a Mac, you can find your computer's total RAM by clicking on the Apple logo in the top-left of your screen and selecting "About this Mac." This will open a small window with details about your Mac. You can find the total RAM highlighted in the screenshot below.
 
 <p align="center">
-<img src="https://github.com/cxl-garage/desktop-app-sentinel/blob/main/assets/wiki/mac-ram.png?raw=true" width="400" alt="Screenshot of a Mac's 'About' window, highlighting where to find the computer's total RAM">
+<img src="https://github.com/cxl-garage/desktop-app-sentinel/blob/main/wiki-assets/mac-ram.png?raw=true" width="400" alt="Screenshot of a Mac's 'About' window, highlighting where to find the computer's total RAM">
 </p>
 
 On a Windows 10 or Windows 11 computer, you can find your total RAM by opening the Windows Start menu, type "About your PC" in the search and select the "About your PC" option that shows up. In the "Device Specifications" section, you will see an "Installed RAM" row which is your computer's total RAM.
