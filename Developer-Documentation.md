@@ -8,6 +8,7 @@ Sentinel Desktop is an offline Electron desktop app to run Conservation X Labs' 
 - [Working with Prisma](#working-with-prisma)
   - [Data migrations](#data-migrations)
   - [Running Prisma commands within the desktop app](#running-prisma-commands-within-the-desktop-app)
+  - [Browsing the production Prisma database for a packaged app](#browsing-the-production-prisma-database-for-a-packaged-app)
 - [Packaging the app](#packaging-the-app)
   - [Configuring code signing and notarization](#configuring-code-signing-and-notarization)
     - [MacOS: Code signing configuration](#macos-code-signing-configuration)
@@ -15,7 +16,6 @@ Sentinel Desktop is an offline Electron desktop app to run Conservation X Labs' 
     - [Windows: Code signing configuration](#windows-code-signing-configuration)
   - [Bundling prisma](#bundling-prisma)
     - [Upgrading Prisma binaries](#upgrading-prisma-binaries)
-    - [Browsing the bundled Prisma database](#browsing-the-bundled-prisma-database)
 - [Publishing new releases](#publishing-new-releases)
   - [Configuring app publishing](#configuring-app-publishing)
 
@@ -51,17 +51,28 @@ Usually, other than `yarn make-db` (which you should have run as part of local s
 
 ## Data migrations
 
-If the database schema ever needs to change, follow [Prisma's documentation](https://www.prisma.io/docs/orm/prisma-migrate/workflows/data-migration) on how to create new data migrations so that users do not suffer a loss of data when their local databases migrate. When a user starts the Sentinel Desktop app, we automatically run a database migration command.
+If the database schema ever needs to change, which you will know is the case because you updated `prisma/schema.prisma`, then run `yarn db-new-migration "Migration description"` to create a new migration script. **The migration description must go in quotation marks.**
+
+This will generate a new database migration in the `prisma/migrations` directory, but it will **not** apply the migration to your database yet. Open the auto-generated SQL script that was generated in that directory and verify that it looks right, otherwise edit/fix it.
+
+Run `yarn db-upgrade` to upgrade your database to the newest version. Then open your database and verify that the migration happened successfully **with no loss of data.** You should also check the `_prisma_migrations` table to verify that the last row is now the latest migration that was applied.
+
+If you are pulling in the most recent changes to your repo and a migration is necessary, you only need to run `yarn db-upgrade`. You do not need to run `yarn db-new-migration` because you are not trying to create a **new** migration, you are simply trying to apply migrations that were already committed to the repo so that your local database can be in sync.
 
 > [!IMPORTANT]
-> If you are pushing changes that require database migrations, **always** test your **production bundle** by generating a new package with `yarn package`, then running it and verifying that the database schema migrated **without any loss of data**. Never publish a new release if you haven't tested the bundled app that will be distributed in production.
-
+> If you are pushing changes that require database migrations, **always** test your **production bundle** by generating a new package with `yarn package`, then running it and verifying that the database schema migrated **without any loss of data**. Never publish a new release if you haven't tested the bundled app that will be distributed in production. If a user suffers any loss of data when they install a new version it cannot be rolled back and this can be a very poor user experience.
 
 ## Running Prisma commands within the desktop app
 
 The main obstacle with Prisma is that we are running it on a local desktop app and not a cloud-hosted web app. This means that instead of one centralized database (like in web apps) which can be migrated when a new version is deployed, each user has their own database stored locally. Theoretically, we would run Prisma's CLI to create or migrate databases when a user installs or upgrades an app, but there are no "after app install" hooks where we can trigger prisma commands.
 
-Instead, we run prisma CLI commands at runtime to either create or migrate the database. An example of this can be seen at `src/main/main.ts` in the `setupApp()` function. You will find here a `runPrismaCommand` function call where we migrate the database.
+Instead, we run prisma CLI commands at runtime to migrate the database. This happens in `src/main/main.ts` in the `setupApp()` function. You will find here a `runPrismaCommand` function call where we migrate the database.
+
+## Browsing the production Prisma database for a packaged app
+
+The path where the sqlite database is created can be found in [`src/main/util.ts`](https://github.com/cxl-garage/desktop-app-sentinel/blob/main/src/main/util.ts#L8) in the `DB_PATH` variable.
+
+While developing locally, the sqlite database is in `prisma/dev.db`. If the app is packaged (i.e. bundled using `yarn package`) then we use `app.getPath('userData')` to choose the directory location of `sentinel.db`. This is an Electron variable used to represent a common location to store user-writable data. The exact value of this variable will differ based on operating system. In MacOS, the 'userData' path is in `~/Library/Application Support/<your app name>`. Here you will be able to find and open `sentinel.db`. You can either use the command line to open it (`sqlite3 sentinel.db`) or download a relational database browser, such as [Antares](https://github.com/antares-sql/antares) to explore the database.
 
 # Packaging the app
 
@@ -295,12 +306,6 @@ If you need to upgrade binaries, you will need to find and download the newest P
 4. Remove the previous binaries.
 
 5. Run `yarn package` to generate the Windows and Mac installers.
-
-### Browsing the bundled Prisma database
-
-The path where the sqlite database is created can be found in [`src/main/util.ts`](https://github.com/cxl-garage/desktop-app-sentinel/blob/main/src/main/util.ts#L8) in the `DB_PATH` variable.
-
-While developing locally, the sqlite database is in `prisma/dev.db`. If the app is packaged (i.e. bundled using `yarn package`) then we use `app.getPath('userData')` to choose the directory location of `sentinel.db`. This is an Electron variable used to represent a common location to store user-writable data. The exact value of this variable will differ based on operating system. In MacOS, the 'userData' path is in `~/Library/Application Support/<your app name>`. Here you will be able to find and open `sentinel.db`. You can either use the command line to open it (`sqlite3 sentinel.db`) or download a relational database browser, such as [Antares](https://github.com/antares-sql/antares) to explore the database.
 
 # Publishing new releases 
 
